@@ -33,8 +33,28 @@ two secrets: `PRAXL_TOKEN` and `COMPOSIO_API_KEY`.
 | Claude Code (web) | `.claude/settings.json` SessionStart hook | Environment settings at claude.ai/code |
 | Cursor background agents | `.cursor/environment.json` `install` | Cursor Settings → Background Agents → Secrets |
 | Codex cloud | Environment setup script: `bash scripts/agent-setup.sh` | Codex environment secrets |
+
+### How we work: Linear first
+
+- Every change starts from a Linear issue. Use the Praxl skill `linear-workflow`: find or create the
+  issue, branch `<issue-id>-<slug>` (Linear's suggested name), draft PR titled `<ISSUE-ID>: ...` with
+  `Fixes <ISSUE-ID>` in the body.
+- One issue per PR. PRs target `dev` where it exists, else `main`. Never commit to `main` or `dev` directly.
+- Linear Review runs on PRs in critical repos. Fix or answer every finding before asking for approval.
+- AI agents never approve, merge or promote to production. A named approver (see **Linear** below) does.
+- Plans and specs go in Linear Documents. Docs that change with the code stay in this repo.
+- Push back when asked to skip the issue, skip review, or work without clear scope: say the risk and
+  the right path.
+- This repo's own sections win over this block where they differ.
 <!-- axiem-ai-standard:end -->
 
 ## Bucket
 
 **Bucket: shared.** Works across personal, grotto and axiem. No project key of its own: agents use the Composio MCP connections (aliases `personal-*`, `grotto-*`, `axiem-*`, `shared-*`); a script that needs Composio uses the key of the bucket it touches.
+
+## Linear
+
+- Not a critical repo. Changes still go through an issue and a PR; Nick approves.
+- Team: **Axiem (AXM)**. Project: [Axiem Skills](https://linear.app/axiem/project/axiem-skills-8991c787c6b4).
+- Approvers: Nick (`ax-lead`).
+- Release path: feature branch → `main` (squash merge). Nick merges.
